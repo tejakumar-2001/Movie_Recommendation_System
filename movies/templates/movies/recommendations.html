@@ -1,0 +1,13 @@
+{% extends 'movies/base.html' %}
+{% block title %}AI Recommendations | CineMind AI{% endblock %}
+{% block content %}
+<h1 class="h2">✨ Recommended for you</h1><p class="muted">Suggestions based on your interests and movie preferences.</p>
+<div class="row g-4 mt-2">
+{% for movie in recommendations %}
+  <div class="col-6 col-md-4 col-lg-3"><article class="movie-card">
+    {% if movie.poster_path %}<img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">{% else %}<div class="movie-card-placeholder">🎬</div>{% endif %}
+    <div class="card-body"><h3 class="h6">{{ movie.title }}</h3><p class="muted">⭐ {{ movie.vote_average|default:"N/A" }}</p><p class="small">{{ movie.reason|default:"Selected based on your preferences." }}</p><a class="btn btn-sm btn-outline-info" href="{% url 'movie_details' movie.id %}">Details</a></div>
+  </article></div>
+{% empty %}<p class="muted">Your recommendations will appear here after the recommendation engine is connected.</p>{% endfor %}
+</div>
+{% endblock %}

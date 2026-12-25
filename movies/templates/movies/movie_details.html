@@ -1,0 +1,75 @@
+{% extends 'movies/base.html' %}
+{% block title %}{{ movie.title }} | CineMind AI{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">{% if movie.poster_path %}<img class="img-fluid rounded-4" src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">{% else %}<div class="movie-card-placeholder rounded-4" style="height:360px">🎬</div>{% endif %}</div>
+  <div class="col-md-8"><span class="badge text-bg-info mb-2">MOVIE DETAILS</span><h1>{{ movie.title }}</h1>
+    <p class="muted">⭐ {{ movie.vote_average|floatformat:1|default:"N/A" }} · {{ movie.release_date|default:"Release date unavailable" }}</p>
+    <p>{{ movie.overview|default:"No overview is available." }}</p>
+    {% if movie.genres %}<p><strong>Genres:</strong> {% for genre in movie.genres %}{{ genre.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    {% if movie.runtime %}<p class="muted mb-1"><strong>Runtime:</strong> {{ movie.runtime }} min</p>{% endif %}
+    {% if movie.tagline %}<p class="fst-italic text-info mt-2">“{{ movie.tagline }}”</p>{% endif %}
+  </div>
+</div>
+
+{% if watch_providers %}
+<section class="panel rounded-4 p-4 mt-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h4 mb-0">📍 Where to watch “{{ movie.title }}”</h2>
+    <span class="badge text-bg-success">Available in {{ watch_providers.region }}</span>
+  </div>
+
+  {% if watch_providers.stream %}
+    <p class="mb-2"><strong>Stream:</strong></p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for p in watch_providers.stream %}
+        <a class="provider-badge" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+          {% if p.logo_path %}<img src="https://image.tmdb.org/t/p/w45{{ p.logo_path }}" alt="{{ p.provider_name }}">{% endif %}
+          <span>{{ p.provider_name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if watch_providers.free %}
+    <p class="mb-2"><strong>Free / With Ads:</strong></p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for p in watch_providers.free %}
+        <a class="provider-badge" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+          {% if p.logo_path %}<img src="https://image.tmdb.org/t/p/w45{{ p.logo_path }}" alt="{{ p.provider_name }}">{% endif %}
+          <span>{{ p.provider_name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if watch_providers.rent %}
+    <p class="mb-2"><strong>Rent:</strong></p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for p in watch_providers.rent %}
+        <a class="provider-badge" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+          {% if p.logo_path %}<img src="https://image.tmdb.org/t/p/w45{{ p.logo_path }}" alt="{{ p.provider_name }}">{% endif %}
+          <span>{{ p.provider_name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if watch_providers.buy %}
+    <p class="mb-2"><strong>Buy:</strong></p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for p in watch_providers.buy %}
+        <a class="provider-badge" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+          {% if p.logo_path %}<img src="https://image.tmdb.org/t/p/w45{{ p.logo_path }}" alt="{{ p.provider_name }}">{% endif %}
+          <span>{{ p.provider_name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if watch_providers.link %}
+    <a class="btn btn-sm btn-outline-info mt-1" href="{{ watch_providers.link }}" target="_blank" rel="noopener noreferrer">View official TMDB / JustWatch page →</a>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

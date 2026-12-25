@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CineMind AI{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'movies/css/style.css' %}">
+  <style>
+    body{background:#0d111b;color:#f4f6fb;min-height:100vh}
+    .navbar,.panel{background:#171e2d}
+    .navbar-brand{font-weight:800;color:#72d6ff!important;letter-spacing:.5px}
+    .nav-link{color:#d7deea}.nav-link:hover{color:#72d6ff}
+    .hero{background:linear-gradient(110deg,#182b49,#242044);border-radius:22px;padding:48px 32px}
+    .muted{color:#aab5c7}.movie-card{height:100%;background:#171e2d;border:1px solid #293449;border-radius:14px;overflow:hidden}
+    .movie-card img{width:100%;height:300px;object-fit:cover;background:#252d3d}
+    .movie-card .card-body{padding:14px}.btn-accent{background:#42c8ed;color:#07121c;font-weight:700;border:0}
+    .btn-accent:hover{background:#79ddf7;color:#07121c}.form-control,.form-select{background:#111827;color:#fff;border-color:#354158}
+    .form-control:focus,.form-select:focus{background:#111827;color:#fff;border-color:#42c8ed;box-shadow:none}
+    .form-control::placeholder{color:#9ba8ba} footer{color:#8f9bb0}
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">🎬 CineMind AI</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'search' %}">Explore</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'recommendations' %}">AI Picks</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'mood_recommendations' %}">Mood</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'chatbot' %}">AI Chat</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'compare' %}">Compare</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  {% if messages %}{% for message in messages %}
+    <div class="alert alert-info">{{ message }}</div>
+  {% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="container text-center py-4 mt-4 border-top border-secondary">
+  <small>© {% now "Y" %} CineMind AI · Free movie discovery for everyone.</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'movies/js/script.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

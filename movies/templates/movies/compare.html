@@ -1,0 +1,103 @@
+{% extends 'movies/base.html' %}
+{% block title %}Compare Movies | CineMind AI{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <div>
+    <h1 class="h2 mb-1">⚖️ Compare movies</h1>
+    <p class="muted mb-0">Enter two movie titles to compare ratings, runtime, genres, release dates, and more side by side.</p>
+  </div>
+  {% if tmdb_connected %}
+    <span class="badge text-bg-success">TMDB Live API</span>
+  {% endif %}
+</div>
+
+<form method="get" action="{% url 'compare' %}" class="row g-2 my-4">
+  <div class="col-md-5"><input class="form-control form-control-lg" name="movie1" value="{{ movie1|default:'' }}" placeholder="First movie title, e.g. Avengers" required></div>
+  <div class="col-md-5"><input class="form-control form-control-lg" name="movie2" value="{{ movie2|default:'' }}" placeholder="Second movie title, e.g. Interstellar" required></div>
+  <div class="col-md-2"><button class="btn btn-accent btn-lg w-100" type="submit">Compare</button></div>
+</form>
+
+{% if missing_movies %}
+  <div class="alert alert-warning">
+    Could not find results for:
+    <strong>{% for title in missing_movies %}{{ title }}{% if not forloop.last %}, {% endif %}{% endfor %}</strong>.
+    Try checking the spelling or using the full title.
+  </div>
+{% endif %}
+
+<div class="row g-4">
+{% for movie in compared_movies %}
+  <div class="col-md-6">
+    <div class="panel rounded-4 p-4 h-100 d-flex flex-column">
+      {% if movie.poster_path %}
+        <img class="img-fluid rounded-3 mb-3 w-100" style="max-height:360px;object-fit:cover;background:#111827" src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">
+      {% else %}
+        <div class="movie-card-placeholder rounded-3 mb-3">🎬</div>
+      {% endif %}
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <h2 class="h4 mb-0">{{ movie.title }}</h2>
+        {% if higher_rated_id and movie.id == higher_rated_id %}
+          <span class="badge text-bg-info">Higher Rated</span>
+        {% endif %}
+      </div>
+
+      {% if movie.tagline %}
+        <p class="fst-italic text-info small mb-3">“{{ movie.tagline }}”</p>
+      {% endif %}
+
+      <table class="table table-dark table-sm align-middle mb-3" style="--bs-table-bg:transparent;--bs-table-border-color:#293449">
+        <tbody>
+          <tr>
+            <th class="muted fw-normal">Rating</th>
+            <td><strong>⭐ {{ movie.vote_average|floatformat:1|default:"N/A" }}</strong>{% if movie.vote_count %} <span class="muted small">({{ movie.vote_count }} votes)</span>{% endif %}</td>
+          </tr>
+          <tr>
+            <th class="muted fw-normal">Release Date</th>
+            <td>{{ movie.release_date|default:"Unavailable" }}</td>
+          </tr>
+          <tr>
+            <th class="muted fw-normal">Runtime</th>
+            <td>{% if movie.runtime %}{{ movie.runtime }} min{% else %}Unavailable{% endif %}</td>
+          </tr>
+          <tr>
+            <th class="muted fw-normal">Genres</th>
+            <td>
+              {% if movie.genres %}
+                {% for g in movie.genres %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+              {% else %}
+                Unavailable
+              {% endif %}
+            </td>
+          </tr>
+          {% if movie.original_language %}
+          <tr>
+            <th class="muted fw-normal">Language</th>
+            <td class="text-uppercase">{{ movie.original_language }}</td>
+          </tr>
+          {% endif %}
+          {% if movie.popularity %}
+          <tr>
+            <th class="muted fw-normal">Popularity</th>
+            <td>{{ movie.popularity|floatformat:0 }}</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+
+      <p class="muted flex-grow-1">{{ movie.overview|default:"No overview available." }}</p>
+      <div class="mt-2">
+        <a class="btn btn-outline-info btn-sm" href="{% url 'movie_details' movie.id %}">Where to watch & details</a>
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="col-12">
+    <div class="panel rounded-4 p-4 text-center muted">
+      <p class="mb-2">Enter two movie titles above to compare them side by side.</p>
+      <a class="btn btn-sm btn-outline-info" href="{% url 'compare' %}?movie1=Avengers&movie2=Interstellar">Try Avengers vs Interstellar</a>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

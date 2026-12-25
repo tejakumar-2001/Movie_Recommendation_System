@@ -1,0 +1,19 @@
+{% extends 'movies/base.html' %}
+{% block title %}Mood Picks | CineMind AI{% endblock %}
+{% block content %}
+<h1 class="h2">How are you feeling today?</h1><p class="muted">Choose a mood and find a movie to match it.</p>
+<form method="get" class="panel rounded-4 p-4 mb-4">
+  <label class="form-label" for="mood">Select your mood</label>
+  <select class="form-select mb-3" name="mood" id="mood">
+    <option value="">Choose a mood</option>
+    {% for value,label in moods %}<option value="{{ value }}" {% if selected_mood == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select><button class="btn btn-accent">Find movies</button>
+</form>
+<div class="row g-4">
+{% for movie in recommendations %}<div class="col-6 col-md-4 col-lg-3"><article class="movie-card">
+  {% if movie.poster_path %}<img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">{% else %}<div class="movie-card-placeholder">🎬</div>{% endif %}
+  <div class="card-body"><h3 class="h6">{{ movie.title }}</h3><p class="muted">⭐ {{ movie.vote_average|default:"N/A" }}</p><a class="btn btn-sm btn-outline-info" href="{% url 'movie_details' movie.id %}">View details</a></div>
+</article></div>
+{% empty %}<p class="muted">Choose a mood to see suggestions.</p>{% endfor %}
+</div>
+{% endblock %}

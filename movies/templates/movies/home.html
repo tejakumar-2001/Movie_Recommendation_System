@@ -1,0 +1,39 @@
+{% extends 'movies/base.html' %}
+{% block title %}Home | CineMind AI{% endblock %}
+{% block content %}
+<section class="hero mb-5">
+  <span class="badge text-bg-info mb-3">AI-POWERED MOVIE DISCOVERY</span>
+  <h1 class="display-4 fw-bold">Find your next <span class="text-info">favourite</span> movie.</h1>
+  <p class="lead muted">Explore trending films and discover recommendations picked around your taste.</p>
+  <form action="{% url 'search' %}" method="get" class="row g-2 mt-3">
+    <div class="col-md-8"><input class="form-control form-control-lg" name="q" placeholder="Search a movie or ask e.g. Suggest action movies with comedy"></div>
+    <div class="col-md-3"><button class="btn btn-accent btn-lg w-100">Search movies</button></div>
+  </form>
+  <a class="btn btn-outline-light mt-3" href="{% url 'recommendations' %}">Get AI recommendations →</a>
+</section>
+
+<h2 class="h3 mb-3">🔥 Trending this week</h2>
+<div class="row g-4">
+{% for movie in trending_movies %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <article class="movie-card">
+      {% if movie.poster_path %}<img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">{% else %}<div class="movie-card-placeholder">🎬</div>{% endif %}
+      <div class="card-body"><h3 class="h6">{{ movie.title }}</h3><p class="muted mb-2">⭐ {{ movie.vote_average|default:"N/A" }} · {{ movie.release_date|default:"Release date unavailable" }}</p>
+      <a class="btn btn-sm btn-outline-info" href="{% url 'movie_details' movie.id %}">View details</a></div>
+    </article>
+  </div>
+{% empty %}<p class="muted">No trending movies are available right now. Check your TMDB API configuration.</p>{% endfor %}
+</div>
+
+<h2 class="h3 mt-5 mb-3">⭐ Popular movies</h2>
+<div class="row g-4">
+{% for movie in popular_movies %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <article class="movie-card">
+      {% if movie.poster_path %}<img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }} poster">{% else %}<div class="movie-card-placeholder">🎬</div>{% endif %}
+      <div class="card-body"><h3 class="h6">{{ movie.title }}</h3><p class="muted">⭐ {{ movie.vote_average|default:"N/A" }}</p><a class="btn btn-sm btn-outline-info" href="{% url 'movie_details' movie.id %}">Details</a></div>
+    </article>
+  </div>
+{% empty %}<p class="muted">Popular movies will appear here.</p>{% endfor %}
+</div>
+{% endblock %}

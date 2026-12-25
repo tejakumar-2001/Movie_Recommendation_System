@@ -1,0 +1,17 @@
+{% extends 'movies/base.html' %}
+{% block title %}AI Movie Assistant | CineMind AI{% endblock %}
+{% block content %}
+<div class="mx-auto" style="max-width:800px">
+  <h1 class="h2">🤖 CineMind Movie Assistant</h1><p class="muted">Ask for movie suggestions, genres, actors or films for a particular mood.</p>
+  <div class="panel rounded-4 p-3 mb-3" style="min-height:260px">
+    {% for item in chat_history %}<div class="mb-3"><strong>{{ item.role|title }}:</strong> {{ item.message }}</div>{% empty %}
+      <p class="muted">Example: “Recommend a smart science-fiction movie with a surprising ending.”</p>
+    {% endfor %}
+    {% if answer %}<div class="alert alert-info mb-0"><strong>Assistant:</strong> {{ answer }}</div>{% endif %}
+  </div>
+  <form method="post">{% csrf_token %}
+    <label class="form-label" for="message">Your message</label>
+    <div class="input-group"><input id="message" name="message" class="form-control" placeholder="Ask CineMind..." required><button class="btn btn-accent">Send</button></div>
+  </form>
+</div>
+{% endblock %}

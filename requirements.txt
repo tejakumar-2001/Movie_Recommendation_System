@@ -1,0 +1,7 @@
+Django
+requests
+python-dotenv
+pandas
+numpy
+scikit-learn
+Pillow

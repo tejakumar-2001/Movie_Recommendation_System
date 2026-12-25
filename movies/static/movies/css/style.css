@@ -1,0 +1,57 @@
+.movie-card-placeholder {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1d273b 0%, #2a2448 100%);
+  color: #72d6ff;
+  font-size: 2.5rem;
+}
+
+.movie-card {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-3px);
+  border-color: #42c8ed;
+}
+
+.provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #111827;
+  border: 1px solid #2f3b52;
+  color: #f4f6fb;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.provider-badge:hover {
+  border-color: #42c8ed;
+  background: #182338;
+  color: #72d6ff;
+}
+
+.provider-badge img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.provider-badge-sm {
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+}
+
+.provider-badge-sm img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
