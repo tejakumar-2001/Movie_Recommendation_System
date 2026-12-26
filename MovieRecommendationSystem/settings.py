@@ -32,10 +32,12 @@ ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
     'cinemind.onrender.com',
+    'https://cinemind-ai-uogl.onrender.com'
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'https://cinemind.onrender.com',
+    'https://cinemind-ai-uogl.onrender.com'
 ]
 
 
