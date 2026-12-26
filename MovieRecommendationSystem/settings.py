@@ -31,11 +31,11 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    'cinemind-ai-uogl.onrender.com',
+    'cinemind.onrender.com',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://cinemind-ai-uogl.onrender.com',
+    'https://cinemind.onrender.com',
 ]
 
 
